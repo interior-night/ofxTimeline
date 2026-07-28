@@ -3,7 +3,7 @@
 #include "ofConstants.h"
 
 #include "ofMain.h"
-#include "ofBaseSoundPlayer.h"
+#include "ofSoundBaseTypes.h"
 #include "ofEvents.h"
 #include "ofThread.h"
 
@@ -96,7 +96,7 @@ class ofOpenALSoundPlayer_TimelineAdditions : public ofBaseSoundPlayer, public o
 		float getVolume() const override;
 
 		bool isPaused() const;
-		float getDuration() const;
+		float getDuration() const override;
 		int getNumChannels() const;
         int getSampleRate() const;
     
@@ -138,7 +138,7 @@ class ofOpenALSoundPlayer_TimelineAdditions : public ofBaseSoundPlayer, public o
 		static ALCcontext * alContext;
 	protected:
 		
-        void threadedFunction();
+        void threadedFunction() override;
 
 		void ofOpenALSoundUpdate();
 		void update(ofEventArgs & args);
@@ -223,4 +223,3 @@ class ofOpenALSoundPlayer_TimelineAdditions : public ofBaseSoundPlayer, public o
         bool timeSet;
     float justSetTime;
 };
-

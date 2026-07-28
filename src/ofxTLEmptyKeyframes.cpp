@@ -106,6 +106,7 @@ ofColor ofxTLEmptyKeyframes::getColorAtTime(unsigned long long sampleTime){
 			return prevKey->color.getLerped(nextKey->color, alpha);
 		}
 	}
+	return ((ofxTLEmptyKeyframe*)keyframes.back())->color;
 }
 
 bool ofxTLEmptyKeyframes::mousePressed(ofMouseEventArgs& args, long millis){

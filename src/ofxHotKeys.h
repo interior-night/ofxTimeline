@@ -56,22 +56,22 @@ bool ofGetModifierSelection();
 bool ofGetModifierShortcutKeyPressed();
 
 //----------------------------------------
-static bool ofGetModifierAltPressed(){
+inline bool ofGetModifierAltPressed(){
 	return ofGetModifierPressed(OF_MODIFIER_KEY_ALT);
 }
 
 //----------------------------------------
-static bool ofGetModifierShiftPressed(){
+inline bool ofGetModifierShiftPressed(){
 	return ofGetModifierPressed(OF_MODIFIER_KEY_SHIFT);
 }
 
 //----------------------------------------
-static bool ofGetModifierControlPressed(){
+inline bool ofGetModifierControlPressed(){
 	return ofGetModifierPressed(OF_MODIFIER_KEY_CTRL);
 }
 
 //----------------------------------------
-static bool ofGetModifierSpecialPressed(){
+inline bool ofGetModifierSpecialPressed(){
 	return ofGetModifierPressed(OF_MODIFIER_KEY_SPECIAL);
 }
 

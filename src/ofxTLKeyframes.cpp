@@ -252,7 +252,7 @@ void ofxTLKeyframes::load(){
 	}
 	else{
 		ofxXmlSettings savedkeyframes;
-		if(!savedkeyframes.loadFile(xmlFileName)){
+		if(!savedkeyframes.load(xmlFileName)){
 //			ofLog(OF_LOG_NOTICE, "ofxTLKeyframes --- couldn't load xml file " + xmlFileName);
 			return;
 		}
@@ -325,7 +325,7 @@ void ofxTLKeyframes::save(){
 		string xmlRep = getXMLStringForKeyframes(keyframes);
 		ofxXmlSettings savedkeyframes;
 		savedkeyframes.loadFromBuffer(xmlRep);
-		savedkeyframes.saveFile(xmlFileName);
+		savedkeyframes.save(xmlFileName);
 	}
 }
 
@@ -358,7 +358,8 @@ bool ofxTLKeyframes::mousePressed(ofMouseEventArgs& args, long millis){
 	ofVec2f screenpoint = ofVec2f(args.x, args.y);
 	keysAreStretchable = ofGetModifierShiftPressed() && ofGetModifierControlPressed();
 
-	constrainVerticalDrag = ofGetModifierAltPressed() ? args.y : NULL;
+	constrainVerticalDragActive = ofGetModifierAltPressed();
+	constrainVerticalDrag = args.y;
 
 
     keysDidDrag = false;
@@ -464,7 +465,9 @@ void ofxTLKeyframes::mouseMoved(ofMouseEventArgs& args, long millis){
 void ofxTLKeyframes::mouseDragged(ofMouseEventArgs& args, long millis){
 
 
-    if ( ofGetModifierAltPressed() && constrainVerticalDrag != NULL ) args.y = constrainVerticalDrag;
+    if (ofGetModifierAltPressed() && constrainVerticalDragActive) {
+        args.y = constrainVerticalDrag;
+    }
 
 	if(keysAreStretchable){
 		//cast the stretch anchor to long so that it can be signed
@@ -560,7 +563,7 @@ void ofxTLKeyframes::setKeyframeTime(ofxTLKeyframe* key, unsigned long long newT
 	key->time = newTime;
 }
 
-void ofxTLKeyframes::getSnappingPoints(set<unsigned long long>& points){
+void ofxTLKeyframes::getSnappingPoints(std::set<unsigned long long>& points){
 	for(int i = 0; i < keyframes.size(); i++){
 		if (isKeyframeIsInBounds(keyframes[i]) && !isKeyframeSelected(keyframes[i])) {
 			points.insert(keyframes[i]->time);

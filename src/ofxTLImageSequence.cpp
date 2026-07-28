@@ -120,11 +120,11 @@ bool ofxTLImageSequence::loadSequence(string directory){
     thumbHeight = frames[0]->getThumbHeight();
 	
 	loaded = true;
-	
-    recomputePreview();
-	
-    cout << "DONE CREATING FRAMES " << numFiles << " img " << imageWidth << "x" << imageHeight << " thumb " << thumbWidth << "x" << thumbHeight << endl;
-	
+
+	recomputePreview();
+
+	cout << "DONE CREATING FRAMES " << numFiles << " img " << imageWidth << "x" << imageHeight << " thumb " << thumbWidth << "x" << thumbHeight << endl;
+	return true;
 }
 
 float ofxTLImageSequence::getImageWidth(){
@@ -232,7 +232,7 @@ void ofxTLImageSequence::recomputePreview(){
 		
 		p.frameIndex = startIndex+frameStep*i;
 		p.texture = new ofTexture();
-		p.texture->allocate(thumbnail->getWidth(), thumbnail->getHeight(), ofGetGlInternalFormat(thumbnail->getPixels()));
+		p.texture->allocate(thumbnail->getWidth(), thumbnail->getHeight(), ofGetGLInternalFormat(thumbnail->getPixels()));
 		p.texture->loadData(thumbnail->getPixels());//, thumbnail->getWidth(), thumbnail->getHeight(), ofGetGlInternalFormat(thumbnail->getPixels()));
 		p.bounds = ofRectangle(widthPerFrame*i, 0, widthPerFrame, bounds.height);
 

@@ -64,6 +64,8 @@ linuxarmv7l:
 	ADDON_LIBS_EXCLUDE = libs/kiss
 	
 osx:
+	ADDON_FRAMEWORKS += OpenAL
+	ADDON_PKG_CONFIG_LIBRARIES += sndfile
 win_cb:
 vs2010:
 iphone:

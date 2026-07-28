@@ -128,12 +128,12 @@ bool ofxTLImageSequenceFrame::loadFrame()
         return true;
     }
 	if(filename == ""){
-		ofLog(OF_LOG_ERROR, "ofxTLImageSequenceFrame - ERROR - Loading frame without file name");
+		ofLogError("ofxTLImageSequenceFrame") << "Loading frame without a file name";
 		return false;
 	}
 	
 	if(!frame->load(filename)){
-		ofLog(OF_LOG_ERROR, "ofxTLImageSequenceFrame - ERROR - failed to load file " + filename);
+		ofLogError("ofxTLImageSequenceFrame") << "Failed to load file " << filename;
 		return false;
 	}
 	
@@ -141,7 +141,7 @@ bool ofxTLImageSequenceFrame::loadFrame()
     if(!thumbLoaded){
         thumbnail->clear();
         thumbnail->setUseTexture(false);
-        thumbnail->clone(*frame);
+        *thumbnail = *frame;
         thumbWidth = desiredThumbWidth;
         float scaleFactor = 1.0*frame->getWidth() / thumbWidth;
         thumbHeight = frame->getHeight() / scaleFactor;
@@ -176,7 +176,7 @@ bool ofxTLImageSequenceFrame::loadThumb()
     }
 	
 	if(filename == ""){
-		ofLog(OF_LOG_ERROR, "ofxTLImageSequenceFrame - ERROR - Loading frame without file name");
+		ofLogError("ofxTLImageSequenceFrame") << "Loading frame without a file name";
 		return false;
 	}
 	
@@ -187,12 +187,14 @@ bool ofxTLImageSequenceFrame::loadThumb()
     thumbnail->clear();
     thumbnail->setUseTexture(false);
     if(!thumbnail->load(thumbFilename)){
-		ofLog(OF_LOG_ERROR, "ofxTLImageSequenceFrame - ERROR - thumbnail file exists " + thumbFilename + " but was corrputed. reloading." );
+		ofLogError("ofxTLImageSequenceFrame")
+			<< "Thumbnail exists but is corrupt; reloading " << thumbFilename;
         return loadFrame();
     }
 	
     if(thumbnail->getWidth() != desiredThumbWidth){
-        ofLog(OF_LOG_ERROR, "ofxTLImageSequenceFrame - ERROR - thumbnail file exists " + thumbFilename + " but is the wrong size. reloading." );
+        ofLogError("ofxTLImageSequenceFrame")
+			<< "Thumbnail has the wrong size; reloading " << thumbFilename;
         return loadFrame();
     }
 	

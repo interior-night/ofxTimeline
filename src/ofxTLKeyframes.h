@@ -64,7 +64,7 @@ class ofxTLKeyframes : public ofxTLTrack
 
 	virtual void keyPressed(ofKeyEventArgs& args);
 
-	virtual void getSnappingPoints(set<unsigned long long>& points);
+	virtual void getSnappingPoints(std::set<unsigned long long>& points);
 
 	virtual void save();
 	virtual void load();
@@ -191,4 +191,5 @@ class ofxTLKeyframes : public ofxTLTrack
 	bool createNewOnMouseup;
 
     float constrainVerticalDrag;
+    bool constrainVerticalDragActive = false;
 };

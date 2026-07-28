@@ -38,7 +38,7 @@ void ofxTLColors::load() {
 
 void ofxTLColors::load(string colorFile) {
 	ofxXmlSettings settings;
-	if(!settings.loadFile( colorFile )){
+	if(!settings.load(colorFile)){
 	//if(!settings.loadFile( ofToDataPath(colorFile, true) )){
         ofLogWarning("ofxTLColors  -- Couldn't load color file " + colorFile );
     }

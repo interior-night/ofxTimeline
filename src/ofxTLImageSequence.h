@@ -36,10 +36,11 @@
 #include "ofxTLTrack.h"
 #include "ofxTLImageSequenceFrame.h"
 
-static GLint glTypeForImageType(int imageType){
+inline GLint glTypeForImageType(int imageType){
 	if(imageType == OF_IMAGE_GRAYSCALE) return GL_LUMINANCE;
 	if(imageType == OF_IMAGE_COLOR) return GL_RGB;
 	if(imageType == OF_IMAGE_COLOR_ALPHA) return GL_RGBA;
+	return GL_RGBA;
 }
 
 typedef struct
